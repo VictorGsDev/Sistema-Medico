@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal do Médico</title>
+<link rel="stylesheet" href="Areadomedico.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+
+<h2 class="logo">Portal do Médico</h2>
+
+<ul class="menu">
+<li class="active" onclick="openPage('perfil')">Perfil Profissional</li>
+<li onclick="openPage('pacientes')">Pacientes</li>
+<li onclick="openPage('agendamentos')">Agendamentos</li>
+</ul>
+
+<div class="bottom">
+<button class="logout">Sair</button>
+</div>
+
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+<header class="topbar">
+<div class="user">
+<img src="https://i.pravatar.cc/40" id="profileImg">
+<span>Dr. Silva</span>
+</div>
+</header>
+
+<!-- PERFIL -->
+<section id="perfil" class="page active">
+
+<h1>Configurações do Perfil</h1>
+
+<div class="card">
+
+<div class="profile-header">
+
+<img src="https://i.pravatar.cc/120" id="avatar">
+
+<input type="file" id="uploadPhoto">
+
+<div>
+<h2>Dr. Silva</h2>
+<p>Cardiologia • CRM 12345-SP</p>
+</div>
+
+</div>
+
+<div class="form">
+
+<div class="input">
+<label>Nome Completo</label>
+<input type="text" id="nome" value="Dr. Henrique da Silva">
+</div>
+
+<div class="grid">
+
+<div class="input">
+<label>Email</label>
+<input type="email" id="email" value="contato@drsilva.com.br">
+</div>
+
+<div class="input">
+<label>CRM</label>
+<input type="text" id="crm" value="12345-SP">
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="input">
+<label>Especialidade</label>
+<select id="especialidade">
+<option>Cardiologia</option>
+<option>Dermatologia</option>
+<option>Neurologia</option>
+</select>
+</div>
+
+<div class="input">
+<label>Telefone</label>
+<input type="text" id="telefone" value="(11) 98765-4321">
+</div>
+
+</div>
+
+<div class="input">
+<label>Bio Profissional</label>
+<textarea id="bio">
+Especialista em cardiologia clínica com mais de 10 anos de experiência.
+</textarea>
+</div>
+
+<button class="save" onclick="saveProfile()">
+Salvar Alterações
+</button>
+
+
+
+</section>
+
+<!-- AGENDAMENTOS -->
+<section id="agendamentos" class="page">
+
+<h1>Agendamentos</h1>
+
+<div class="agenda-header">
+
+<input type="text" placeholder="Buscar paciente..." class="search">
+
+<button class="btn-primary">
++ Nova Consulta
+</button>
+
+</div>
+
+
+<div class="agenda-list">
+
+<!-- consulta -->
+
+<div class="agenda-card">
+
+<div class="agenda-time">
+
+<h2>09:00</h2>
+
+<p>30 min</p>
+
+</div>
+
+<div class="agenda-info">
+
+<h3>João Silva</h3>
+
+<p>Consulta Cardiologia</p>
+
+<span class="status confirmed">Confirmada</span>
+
+</div>
+
+<div class="agenda-actions">
+
+<button class="btn-light">Ver</button>
+
+<button class="btn-primary">Iniciar</button>
+
+</div>
+
+</div>
+
+
+<div class="agenda-card">
+
+<div class="agenda-time">
+
+<h2>10:30</h2>
+
+<p>30 min</p>
+
+</div>
+
+<div class="agenda-info">
+
+<h3>Maria Oliveira</h3>
+
+<p>Consulta de Rotina</p>
+
+<span class="status pending">Pendente</span>
+
+</div>
+
+<div class="agenda-actions">
+
+<button class="btn-light">Ver</button>
+
+<button class="btn-primary">Iniciar</button>
+
+</div>
+
+</div>
+
+
+<div class="agenda-card">
+
+<div class="agenda-time">
+
+<h2>14:00</h2>
+
+<p>45 min</p>
+
+</div>
+
+<div class="agenda-info">
+
+<h3>Carlos Mendes</h3>
+
+<p>Retorno Médico</p>
+
+<span class="status finished">Finalizada</span>
+
+</div>
+
+<div class="agenda-actions">
+
+<button class="btn-light">Ver</button>
+
+<button class="btn-primary">Prontuário</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PACIENTES -->
+<section id="pacientes" class="page">
+
+<h1>Prontuário Eletrônico</h1>
+
+<div class="patient-card">
+
+<img src="https://i.pravatar.cc/100">
+
+<div class="patient-info">
+
+<h2>João Silva <span class="id">ID: #882931</span></h2>
+
+<p>34 anos • Sangue O+ • 1.82m • 84kg</p>
+
+<div class="tags">
+
+<span class="tag danger">Alérgico a Penicilina</span>
+
+<span class="tag info">Hipertensão Leve</span>
+
+</div>
+
+</div>
+
+<div class="patient-actions">
+
+<button class="btn-light">Ver Exames</button>
+
+<button class="btn-primary">Finalizar Consulta</button>
+
+</div>
+
+</div>
+
+
+<div class="medical-grid">
+
+<!-- Observações -->
+
+<div class="card">
+
+<h3>Observações e Diagnóstico</h3>
+
+<textarea placeholder="Descreva sintomas e diagnóstico..."></textarea>
+
+<div class="note-actions">
+
+<button class="btn-light">Limpar</button>
+
+<button class="btn-dark">Salvar Nota</button>
+
+</div>
+
+</div>
+
+
+<!-- Prescrição -->
+
+<div class="card prescription">
+
+<h3>Prescrição Médica</h3>
+
+<div class="medicine">
+
+<strong>Losartana 50mg</strong>
+
+<p>1 comprimido ao dia</p>
+
+</div>
+
+<div class="medicine">
+
+<strong>Rosuvastatina 10mg</strong>
+
+<p>1 comprimido à noite</p>
+
+</div>
+
+<button class="btn-light full">Adicionar Medicamento</button>
+
+<button class="btn-dark full">Imprimir Receita</button>
+
+</div>
+
+</div>
+
+
+<div class="card history">
+
+<h3>Histórico de Consultas</h3>
+
+<p><strong>Consulta Cardiologia</strong></p>
+
+<p>Paciente apresenta melhora na pressão arterial.</p>
+
+<hr>
+
+<p><strong>Exame de Rotina</strong></p>
+
+<p>Primeira consulta com exames solicitados.</p>
+
+</div>
+
+</section>
+
+</main>
+</div>
+
+<script src="Areadomedico.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClinicSys</title>
+<link rel="stylesheet" href="Loginpaciente.css">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">ClinicSys</div>
+
+    <!-- LOGIN -->
+    <div id="login-box">
+        <h3>Entrar</h3>
+
+        <div class="input-group">
+            <input type="email" id="loginEmail" placeholder="Email">
+        </div>
+
+        <div class="input-group">
+            <input type="password" id="loginSenha" placeholder="Senha">
+        </div>
+
+        <button onclick="login()">Entrar</button>
+
+        <p id="loginErro" class="erro"></p>
+
+        <div class="links">
+            <a href="#" onclick="mostrarCadastro()">Criar conta</a>
+            <a href="#" onclick="mostrarRecuperar()">Esqueci a senha</a>
+        </div>
+    </div>
+
+    <!-- CADASTRO -->
+<div id="cadastro-container" style="display:none;">
+    <h3>Criar Conta</h3>
+
+    <div class="form-grid">
+
+        <div class="full">
+            <label>Nome completo</label>
+            <input type="text" id="cadNome" placeholder="Ex: João Silva">
+        </div>
+
+        <div>
+            <label>CPF</label>
+            <input type="text" id="cadCPF" placeholder="000.000.000-00">
+        </div>
+
+        <div>
+            <label>Idade</label>
+            <input type="number" id="cadIdade" placeholder="Anos">
+        </div>
+
+        <!-- 🔥 NOVO CAMPO GÊNERO -->
+        <div>
+            <label>Gênero</label>
+            <select id="cadGenero">
+                <option value="">Selecione</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Feminino">Feminino</option>
+                <option value="Outro">Outro</option>
+            </select>
+        </div>
+<!-- COR DA PELE -->
+     <div>
+    <label>Cor</label>
+    <select id="cadCor">
+        <option value="">Selecione</option>
+        <option value="Branca">Branca</option>
+        <option value="Parda">Parda</option>
+        <option value="Preta">Preta</option>
+        <option value="Amarela">Amarela</option>
+         </select>
+        </div>
+        <div>
+            <label>Email</label>
+            <input type="email" id="cadEmail" placeholder="seu@email.com">
+        </div>
+
+        <div>
+            <label>Telefone</label>
+            <input type="tel" id="cadTelefone" placeholder="(00) 00000-0000">
+        </div>
+
+        <div class="full">
+            <label>Endereço</label>
+            <input type="text" id="cadEndereco" placeholder="Rua, número, bairro">
+        </div>
+
+        <div>
+            <label>Senha</label>
+            <input type="password" id="cadSenha">
+        </div>
+
+        <div>
+            <label>Repetir senha</label>
+            <input type="password" id="cadRepetirSenha">
+        </div>
+
+    </div>
+
+    <button onclick="cadastrar()">Cadastrar</button>
+
+    <p id="cadMsg" class="erro"></p>
+
+    <div class="links">
+        <a href="#" onclick="voltarLogin()">Voltar</a>
+    </div>
+</div>
+    <!-- RECUPERAR -->
+    <div id="recuperar-box" style="display:none;">
+        <h3>Recuperar Senha</h3>
+
+        <div class="input-group">
+            <input type="email" id="recEmail" placeholder="Digite seu email">
+        </div>
+
+        <button onclick="recuperar()">Enviar</button>
+
+        <p id="recMsg" class="erro"></p>
+
+        <div class="links">
+            <a href="#" onclick="voltarLogin()">Voltar</a>
+        </div>
+    </div>
+
+</div>
+
+<script src="Loginpaciente.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,400 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#f4f6f8;
+  color:#333;
+}
+
+.container{
+  display:flex;
+  height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:white;
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  border-right:1px solid #eee;
+}
+
+.logo{
+  color:#ff6a2a;
+  margin-bottom:20px;
+  font-weight:bold;
+  font-size:1.2rem;
+}
+
+.menu{
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px 20px;
+}
+
+.menu li{
+  display: block;
+  padding: 12px 15px;
+  text-decoration: none;
+  color: #64748b;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.menu li:hover{
+   background: #fcd9c4;
+  color: #ec5b13;
+}
+
+.menu li.active{
+  background: #ec5b13;
+  color: white;
+  font-weight: bold;
+}
+
+.logout{
+  background:#ff6a2a;
+  border:none;
+  color:white;
+  padding:12px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.logout:hover{
+  background:#ff5722;
+}
+
+/* MAIN */
+.main{
+  flex:1;
+  padding:30px 40px;
+  overflow-y:auto;
+}
+
+/* TOPBAR */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:30px;
+}
+
+.user{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:white;
+  padding:8px 15px;
+  border-radius:25px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.05);
+  font-weight:600;
+}
+
+.foto-container{
+  cursor:pointer;
+}
+
+.foto-container img{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #ff6a2a;
+}
+
+/* PÁGINAS */
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+}
+
+/* CONTENT */
+.content{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* FORMULÁRIO */
+.form{
+  width:320px;
+}
+
+.form input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border:1px solid #ddd;
+  border-radius:8px;
+}
+
+.form button{
+  width:100%;
+  background:#ff6a2a;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.form button:hover{
+  background:#ff5722;
+}
+
+.grid{
+  display:flex;
+  gap:10px;
+}
+
+/* TABELA */
+.tabela{
+  flex:1;
+  overflow-x:auto;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.header input{
+  width:60%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+.header button{
+  background:#ff6a2a;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.header button:hover{
+  background:#ff5722;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th{
+  text-align:left;
+  color:#777;
+  padding-bottom:10px;
+}
+
+td{
+  padding:15px 0;
+  border-top:1px solid #eee;
+  vertical-align:middle;
+}
+
+.paciente-info{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.avatar{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:#ffe8df;
+  color:#ff6a2a;
+  font-weight:bold;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.nome{
+  font-weight:bold;
+}
+
+.cpf{
+  font-size:0.8rem;
+  color:#777;
+}
+
+.status{
+  padding:4px 8px;
+  border-radius:12px;
+  font-size:0.75rem;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+.status.ativo{
+  background:#d1fae5;
+  color:#047857;
+}
+
+.status.inativo{
+  background:#fef3c7;
+  color:#b45309;
+}
+
+.actions button{
+  border:none;
+  background:none;
+  cursor:pointer;
+  margin-right:10px;
+  font-size:16px;
+  transition:0.2s;
+}
+
+.actions button:hover{
+  color:#ff6a2a;
+}
+
+/* AGENDA MÉDICA */
+
+.agenda-container{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.agenda-topo{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.agenda-controles button{
+border:none;
+background:#eee;
+padding:8px 15px;
+border-radius:8px;
+cursor:pointer;
+margin-left:5px;
+}
+
+.agenda-controles .ativo{
+background:#ff6a2a;
+color:white;
+}
+
+.agenda-busca{
+display:flex;
+justify-content:space-between;
+}
+
+.agenda-busca input{
+padding:10px;
+border-radius:10px;
+border:1px solid #ddd;
+width:250px;
+}
+
+.novo-agendamento{
+background:#ff6a2a;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* GRADE DA AGENDA */
+
+.agenda{
+display:flex;
+flex-direction:column;
+border-radius:15px;
+background:white;
+padding:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.agenda-header,
+.agenda-row{
+display:grid;
+grid-template-columns:80px repeat(5,1fr);
+}
+
+.agenda-header div{
+font-weight:bold;
+padding:10px;
+color:#777;
+}
+
+.agenda-row{
+border-top:1px solid #eee;
+min-height:70px;
+}
+
+.agenda-row div{
+padding:8px;
+}
+
+.hora{
+font-weight:bold;
+color:#666;
+}
+
+/* CONSULTAS */
+
+.consulta{
+border-left:4px solid;
+padding:6px;
+border-radius:6px;
+font-size:13px;
+display:flex;
+flex-direction:column;
+gap:3px;
+}
+
+.consulta.confirmada{
+background:#d1fae5;
+border-color:#10b981;
+}
+
+.consulta.retorno{
+background:#dbeafe;
+border-color:#3b82f6;
+}
+
+.consulta.primeira{
+background:#ffe8df;
+border-color:#ff6a2a;
+}
+
+.consulta.urgente{
+background:#fff3cd;
+border-color:#f59e0b;
+}
+
+.consulta.bloqueado{
+background:#eee;
+border-color:#777;
+opacity:0.7;
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal do Médico</title>
+<link rel="stylesheet" href="Areadarecepção.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">ClinicSys</h2>
+    <ul class="menu">
+      <li class="menu-item active" data-page="dashboard">Dashboard</li>
+      <li class="menu-item" data-page="pacientes">Pacientes</li>
+      <li class="menu-item" data-page="agendamentos">Agendamentos</li>
+    </ul>
+    <button class="logout">Sair</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <h1>Recepção</h1>
+      <div class="user">
+        <label for="fotoUpload" class="foto-container">
+          <img id="fotoPerfil" src="https://i.pravatar.cc/100" alt="Foto do Médico">
+        </label>
+        <input type="file" id="fotoUpload" accept="image/*" hidden>
+        <span>Dr. Silva</span>
+      </div>
+    </header>
+
+    <!-- PÁGINAS -->
+    <section class="pages">
+
+      <!-- DASHBOARD -->
+      <div id="dashboard" class="page active">
+        <div class="card">
+          <h2>Bem-vindo ao Portal do Médico</h2>
+          <p>Total de pacientes cadastrados: <strong id="totalPacientes">0</strong></p>
+        </div>
+      </div>
+
+      <!-- PACIENTES -->
+      <div id="pacientes" class="page">
+        <section class="content">
+
+          <!-- Formulário de Cadastro -->
+          <div class="card form">
+            <h3>Cadastro Rápido</h3>
+            <input id="nome" placeholder="Nome completo">
+            <div class="grid">
+              <input id="cpf" placeholder="CPF">
+              <input id="nascimento" type="date">
+            </div>
+            <input id="email" placeholder="Email">
+            <input id="telefone" placeholder="Telefone">
+            <button onclick="adicionarPaciente()">Salvar Registro</button>
+          </div>
+
+          <!-- Tabela de Pacientes -->
+          <div class="card tabela">
+            <div class="header">
+              <input id="buscar" placeholder="Buscar paciente..." onkeyup="buscarPaciente()">
+              <button onclick="limparCampos()">Novo Paciente</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Paciente</th>
+                  <th>CPF</th>
+                  <th>Contato</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="listaPacientes">
+                <!-- Exemplo de paciente -->
+                <tr>
+                  <td>
+                    <div class="paciente-info">
+                      <div class="avatar">AF</div>
+                      <div>
+                        <p class="nome">Ana Ferreira</p>
+                        <p class="cpf">123.***.***-09</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td>#98421</td>
+                  <td>(11) 99999-9999</td>
+                  <td><span class="status ativo">Ativo</span></td>
+                  <td class="actions">
+                    <button title="Editar">✏️</button>
+                    <button title="Ver Prontuário">👁️</button>
+                    <button title="Excluir">🗑️</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+      </div>
+
+      <!-- AGENDAMENTOS -->
+      <div id="agendamentos" class="page">
+
+<div class="agenda-container">
+
+<!-- CABEÇALHO -->
+<div class="agenda-topo">
+
+<h2>Agenda Médica</h2>
+
+<div class="agenda-controles">
+
+<button>Dia</button>
+<button class="ativo">Semana</button>
+<button>Mês</button>
+
+</div>
+
+</div>
+
+
+<!-- BARRA DE BUSCA -->
+
+<div class="agenda-busca">
+
+<input placeholder="Buscar paciente...">
+
+<button class="novo-agendamento">
++ Novo Agendamento
+</button>
+
+</div>
+
+
+<!-- TABELA DA AGENDA -->
+
+<div class="agenda">
+
+<div class="agenda-header">
+
+<div>Hora</div>
+<div>Seg</div>
+<div>Ter</div>
+<div>Qua</div>
+<div>Qui</div>
+<div>Sex</div>
+
+</div>
+
+
+<!-- 08:00 -->
+
+<div class="agenda-row">
+
+<div class="hora">08:00</div>
+
+<div></div>
+
+<div class="consulta confirmada">
+<strong>Ana Souza</strong>
+<span>Check-up</span>
+</div>
+
+<div></div>
+
+<div class="consulta retorno">
+<strong>Marcos Lima</strong>
+<span>Retorno</span>
+</div>
+
+<div></div>
+
+</div>
+
+
+<!-- 09:00 -->
+
+<div class="agenda-row">
+
+<div class="hora">09:00</div>
+
+<div class="consulta primeira">
+<strong>Julia Santos</strong>
+<span>Primeira consulta</span>
+</div>
+
+<div></div>
+
+<div></div>
+
+<div></div>
+
+<div class="consulta bloqueado">
+<strong>Bloqueado</strong>
+<span>Manutenção</span>
+</div>
+
+</div>
+
+
+<!-- 10:00 -->
+
+<div class="agenda-row">
+
+<div class="hora">10:00</div>
+
+<div></div>
+
+<div class="consulta confirmada">
+<strong>Pedro Alves</strong>
+<span>Exame</span>
+</div>
+
+<div class="consulta urgente">
+<strong>Carlos Magno</strong>
+<span>Urgência</span>
+</div>
+
+<div></div>
+
+<div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+    </section>
+  </main>
+</div>
+
+<script src="Areadarecepção.js"></script>
+</body>
+</html>

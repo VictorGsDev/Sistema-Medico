@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Login Recepção</title>
+<link rel="stylesheet" href="Login.css">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">ClinicSys</div>
+    <div class="subtitle">Área da Recepção</div>
+
+    <div class="input-group">
+        <span>🏥</span>
+        <input type="text" id="usuario" placeholder="Usuário">
+    </div>
+
+    <div class="input-group">
+        <span>🔒</span>
+        <input type="password" id="senha" placeholder="Senha">
+    </div>
+
+    <button onclick="login()">Entrar</button>
+
+    <p id="erro" class="erro"></p>
+
+</div>
+
+<script>
+function login() {
+    const user = document.getElementById("usuario").value;
+    const pass = document.getElementById("senha").value;
+
+    if(user === "recepcao" && pass === "1234") {
+        window.location.href = "Areadarecepção.html";
+    } else {
+        document.getElementById("erro").innerText = "Login inválido!";
+    }
+}
+</script>
+
+</body>
+</html>

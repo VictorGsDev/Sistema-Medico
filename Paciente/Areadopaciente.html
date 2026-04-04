@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClinicSys - Dashboard Paciente</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700" rel="stylesheet">
+  <link rel="stylesheet" href="Areadopaciente.css" />
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">+</div>
+        <h2>ClinicSys</h2>
+      </div>
+
+      <nav class="menu">
+        <a href="#" class="menu-item active" data-page="consultas">Minhas Consultas</a>
+        <a href="#" class="menu-item" data-page="perfil">Meu Perfil</a>
+        <a href="#" class="menu-item" data-page="exames">Exames</a>
+        <a href="#" class="menu-item" data-page="pagamentos">Pagamentos</a>
+      </nav>
+
+      <!-- PERFIL LATERAL -->
+      <div class="profile">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7t1f7GKE3A17TYIIn43MSDDV_Rsu6Fm9BfGQvHD1nSLWkDCPpxeIHL-N3W_-6WW5GLisAl4OTu5367idhNCD84ST-sLpZnsu13Vn81fmYKzF4JYABwn1Jmq3fNdxmXcGQtf799jyFAK_p7OVnmQz_tkMEmEujxW2JXp9Mh_l8zhfZIOlZYkQzcQkc-vHLDr7fjwAN2nBwU4kMY5k2Q4nbqXy4dZWovRDZq7WYcQGkQbEaXKGH8jDUm33h3kVjjuuyqxUZpOjQ0IU" alt="Foto do paciente">
+        <div>
+          <p id="sidebarNome"></p>
+          <button id="btnSair2" class="btn-sair">Sair</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+    
+      <!-- ✅ CONSULTAS (AGORA CORRETO) -->
+      <section id="consultas" class="page active">
+
+        <header>
+          <h1>Consultas</h1>
+          <div class="header-buttons">
+            <button id="btnNotifications"><span class="material-symbols-outlined">notifications</span></button>
+            <button id="btnSettings"><span class="material-symbols-outlined">settings</span></button>
+          </div>
+
+          <div id="settingsMenu" class="settings-menu hidden">
+            <button>Acessibilidade</button>
+            <button>Idioma</button>
+            <button>Ouvidoria</button>
+            <button id="btnSair">Sair</button>
+          </div>
+        </header>
+
+        <div id="notificationsPanel" class="hidden">
+          <div>
+            <button id="closeNotifications">X</button>
+            <p>Você tem novas notificações!</p>
+          </div>
+        </div>
+
+        <section class="welcome">
+          <h2>Gerencie suas Consultas</h2>
+          <p>Acompanhe seus agendamentos e histórico médico em um só lugar.</p>
+        </section>
+
+        <section class="tabs">
+          <button class="active">Próximas Consultas</button>
+          <button>Histórico de Consultas</button>
+        </section>
+
+        <section class="appointments">
+
+          <div class="actions">
+            <button class="btn-primeira" onclick="abrirFormulario('primeiraConsulta')">🩺 Primeira Consulta</button>
+            <button class="btn-retorno" onclick="abrirFormulario('retorno')">🔄 Solicitar Retorno</button>
+            <button class="btn-doc" onclick="abrirFormulario('documento')">📄 Solicitar Documento</button>
+          </div>
+
+          <div id="proximas" class="appointments-content active"></div>
+          <div id="historico" class="appointments-content"></div>
+
+        </section>
+
+      </section>
+
+      <!-- PERFIL -->
+      <section id="perfil" class="page">
+        <h1>Meu Perfil</h1>
+
+        <div class="profile-container">
+          <div class="profile-photo">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7t1f7GKE3A17TYIIn43MSDDV_Rsu6Fm9BfGQvHD1nSLWkDCPpxeIHL-N3W_-6WW5GLisAl4OTu5367idhNCD84ST-sLpZnsu13Vn81fmYKzF4JYABwn1Jmq3fNdxmXcGQtf799jyFAK_p7OVnmQz_tkMEmEujxW2JXp9Mh_l8zhfZIOlZYkQzcQkc-vHLDr7fjwAN2nBwU4kMY5k2Q4nbqXy4dZWovRDZq7WYcQGkQbEaXKGH8jDUm33h3kVjjuuyqxUZpOjQ0IU">
+            <button class="edit-photo-btn">Editar Foto</button>
+            <input type="file" id="inputFoto" hidden>
+          </div>
+
+          <div class="profile-info">
+            <p><strong>Nome:</strong> <span id="perfilNome"></span></p>
+            <p><strong>Email:</strong> <span id="perfilEmail"></span></p>
+            <p><strong>Telefone:</strong> <span id="perfilTelefone"></span></p>
+            <p><strong>Endereço:</strong> <span id="perfilEndereco"></span></p>
+            <p><strong>Gênero:</strong> <span id="perfilGenero"></span></p>
+            <p><strong>Idade:</strong> <span id="perfilIdade"></span></p>
+            <p><strong>Cor:</strong> <span id="perfilCor"></span></p>
+            <button class="primary-btn">Editar Perfil</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXAMES -->
+      <section id="exames" class="page">
+        <h1>Meus Exames</h1>
+        <div class="exams-container"></div>
+      </section>
+
+      <!-- PAGAMENTOS -->
+      <section id="pagamentos" class="page">
+        <h1>Meus Pagamentos</h1>
+        <div class="payments-container"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalForm" class="modal hidden">
+    <div class="modal-content">
+      <span id="fecharModal">&times;</span>
+      <h2 id="tituloForm"></h2>
+      <form id="formDinamico"></form>
+    </div>
+  </div>
+
+  <script src="Areadopaciente.js"></script>
+
+</body>
+</html>
